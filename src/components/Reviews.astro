@@ -1,0 +1,127 @@
+---
+import Bullet from "./Bullet.astro";
+import Eyebrow from "./Eyebrow.astro";
+import GoogleG from "./GoogleG.astro";
+import Section from "./Section.astro";
+import { cities } from "../data/cities";
+import {
+  reviews,
+  type ReviewCitySlug,
+  type ServiceSlug,
+} from "../data/reviews";
+
+const {
+  city,
+  service,
+  limit = 3,
+}: {
+  city?: ReviewCitySlug;
+  service?: ServiceSlug;
+  limit?: number;
+} = Astro.props;
+
+const googleReviewsUrl = "https://maps.app.goo.gl/KJh7XPnBUhHyw9CX9";
+
+const placeNames: Record<ReviewCitySlug, string> = {
+  ...(Object.fromEntries(cities.map((c) => [c.slug, c.name])) as Record<
+    (typeof cities)[number]["slug"],
+    string
+  >),
+  "leduc-county": "Leduc County",
+  "beaver-county": "Beaver County",
+};
+
+const serviceLabels: Record<ServiceSlug, string> = {
+  "ubiquiti-network-design-installation": "network",
+  "unifi-protect-camera-installation": "cameras",
+  "rural-acreage-internet-wifi-edmonton-area": "rural & acreage",
+};
+
+const filtered = city || service;
+
+const shown = reviews
+  .filter((r) =>
+    filtered
+      ? (!city || r.city === city) && (!service || r.services.includes(service))
+      : r.featured,
+  )
+  // Featured first, then newest. Sort is stable, so same-month reviews keep file order.
+  .sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date),
+  )
+  .slice(0, limit)
+  .map((r) => {
+    const jobType = r.services.map((s) => serviceLabels[s]).join(" + ");
+    return {
+      id: r.id,
+      rating: r.rating,
+      displayName: r.displayName,
+      excerpt: /^\p{Ll}/u.test(r.excerpt) ? `…${r.excerpt}` : r.excerpt,
+      label: `${jobType.charAt(0).toUpperCase()}${jobType.slice(1)}, ${placeNames[r.city]}`,
+    };
+  });
+
+// Full class strings so Tailwind can detect them.
+const gridClasses = {
+  1: "max-w-xl",
+  2: "max-w-4xl md:grid-cols-2",
+  3: "md:grid-cols-3",
+} as const;
+const gridClass =
+  gridClasses[Math.min(shown.length, 3) as keyof typeof gridClasses];
+---
+
+{
+  shown.length > 0 && (
+    <Section>
+      <Eyebrow>
+        <Bullet pulse />
+        Reviews
+      </Eyebrow>
+      <h2>What clients are saying</h2>
+      <ul class:list={["mt-8 grid gap-4", gridClass]}>
+        {shown.map((r) => (
+          <li class="flex flex-col border border-line rounded-xl bg-paper p-6">
+            <figure class="flex h-full flex-col">
+              <div class="flex gap-0.5">
+                <span class="sr-only">{r.rating} out of 5 stars</span>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class:list={[
+                      "h-4 w-4",
+                      i < r.rating ? "text-amber-400" : "text-line",
+                    ]}
+                    aria-hidden="true"
+                  >
+                    <path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" />
+                  </svg>
+                ))}
+              </div>
+              <blockquote class="mt-4 text-ink leading-relaxed">
+                <p>“{r.excerpt}”</p>
+              </blockquote>
+              <figcaption class="mt-auto pt-5">
+                <span class="block font-medium text-ink">{r.displayName}</span>
+                <span class="mt-1 block font-mono text-xs text-slate">
+                  {r.label}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <a
+        href={googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-8 inline-flex items-center gap-2 font-medium text-signal hover:underline"
+      >
+        <GoogleG class="h-4 w-4" />
+        Read all reviews on Google →
+      </a>
+    </Section>
+  )
+}
