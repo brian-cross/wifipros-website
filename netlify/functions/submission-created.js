@@ -75,6 +75,8 @@ export const handler = async (event) => {
       ? `New quote request from ${name}`
       : "New quote request submitted",
     TextBody: buildEmailBody(data),
+    // Reply goes straight to the customer
+    ...(data.email && { ReplyTo: data.email }),
   });
 
   let confirmationOk = true;
