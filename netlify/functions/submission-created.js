@@ -13,6 +13,13 @@ function formatLabel(fieldName) {
 function formatValue(value) {
   if (Array.isArray(value)) return value.join(", ") || "(none)";
   if (value === undefined || value === null || value === "") return "(none)";
+  // File uploads arrive as { filename, url, ... }
+  if (typeof value === "object") {
+    if (value.url) {
+      return value.filename ? `${value.filename} (${value.url})` : value.url;
+    }
+    return Object.keys(value).length ? JSON.stringify(value) : "(none)";
+  }
   return String(value);
 }
 
