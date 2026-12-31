@@ -46,7 +46,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you install CAT6 wiring?",
     answer:
-      "In a lot of cases, yes. It depends on the structure whether it's possible to get a wire to a specific location.",
+      "In a lot of cases, yes. It depends on the structure whether it's possible to get a wire to a specific location. For more complex jobs, we partner with trusted electricians who can handle everything from low-voltage cabling to full electrical work.",
   },
   {
     question: "What if it's too difficult or impossible to run a wire?",
