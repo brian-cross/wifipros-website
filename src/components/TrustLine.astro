@@ -13,16 +13,20 @@ const variants = {
     text: trust.short,
     wrapper: "font-mono text-xs text-paper/70 justify-center",
     icon: "mt-px h-3.5 w-3.5 text-connect",
+    // Centred to match the copyright line below it
+    lines: "items-center text-center",
   },
   strip: {
     text: trust.short,
     wrapper: "font-mono text-xs text-slate justify-center sm:justify-start",
     icon: "mt-px h-3.5 w-3.5 text-signal",
+    lines: "text-left",
   },
   form: {
     text: trust.form,
     wrapper: "text-sm text-slate leading-relaxed",
     icon: "mt-0.5 h-4 w-4 text-signal",
+    lines: "",
   },
 };
 
@@ -51,7 +55,12 @@ const parts = variant === "form" ? [v.text] : v.text.split(" • ");
   </svg>
   {
     parts.length > 1 ? (
-      <span class="flex flex-col text-left sm:flex-row sm:flex-wrap sm:gap-x-2">
+      <span
+        class:list={[
+          "flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-2",
+          v.lines,
+        ]}
+      >
         {parts.map((part, i) => (
           <>
             {i > 0 && (
