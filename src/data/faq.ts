@@ -1,3 +1,5 @@
+import { trust } from "./trust";
+
 export interface Faq {
   question: string;
   answer: string;
@@ -24,6 +26,7 @@ export const faqs: Faq[] = [
     answer:
       "Definitely! We offer free support during the first 30 days after the installation. After 30 days we have paid support options. The hardware is covered by the manufacturer's warranty.",
   },
+  { question: trust.faqQuestion, answer: trust.faqAnswer },
   {
     question: "What brand of hardware do you use and why?",
     answer:

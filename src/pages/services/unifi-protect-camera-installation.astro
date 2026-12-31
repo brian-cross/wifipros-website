@@ -3,6 +3,7 @@ import Bullet from "../../components/Bullet.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Layout from "../../components/layouts/Layout.astro";
 import Section from "../../components/Section.astro";
+import { trust } from "../../data/trust";
 import Reviews from "../../components/Reviews.astro";
 
 const whyUnifiProtect = [
@@ -95,6 +96,7 @@ const faqs = [
     answer:
       "We primarily install and support UniFi Protect. In some cases we can advise on integrating or replacing non-UniFi systems — ask us during your consultation.",
   },
+  { question: trust.faqQuestion, answer: trust.faqAnswer },
 ];
 ---
 

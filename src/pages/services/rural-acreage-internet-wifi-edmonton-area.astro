@@ -3,6 +3,7 @@ import Bullet from "../../components/Bullet.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Layout from "../../components/layouts/Layout.astro";
 import Section from "../../components/Section.astro";
+import { trust } from "../../data/trust";
 import Reviews from "../../components/Reviews.astro";
 
 const connectMethods = [
@@ -65,6 +66,7 @@ const faqs = [
     answer:
       "Yes — we’ve designed networks for acreage properties with home-based businesses, shops, and outbuildings that need dependable, business-grade connectivity.",
   },
+  { question: trust.faqQuestion, answer: trust.faqAnswer },
 ];
 ---
 

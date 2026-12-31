@@ -2,6 +2,7 @@
 import Bullet from "./Bullet.astro";
 import Eyebrow from "./Eyebrow.astro";
 import FooterLogo from "./FooterLogo.astro";
+import TrustLine from "./TrustLine.astro";
 import { business } from "../data/business";
 import { links } from "../data/links";
 
@@ -62,6 +63,7 @@ const footerLinks = links.flatMap((link) =>
   </div>
 
   <div class="border-t border-paper/10 py-4">
+    <TrustLine variant="footer" class="mb-3 px-6 text-center" />
     <p
       class="flex flex-col items-center justify-center gap-2 text-center text-xs text-paper/50 font-mono sm:flex-row sm:gap-4"
     >

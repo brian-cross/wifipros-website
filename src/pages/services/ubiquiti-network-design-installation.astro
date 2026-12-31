@@ -3,6 +3,7 @@ import Bullet from "../../components/Bullet.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Layout from "../../components/layouts/Layout.astro";
 import Section from "../../components/Section.astro";
+import { trust } from "../../data/trust";
 import Reviews from "../../components/Reviews.astro";
 
 const whyUnifi = [
@@ -98,6 +99,7 @@ const faqs = [
     answer:
       "If a wall, floor, or finished ceiling makes new cabling impractical, we can often turn existing coax wiring into gigabit Ethernet with MoCA adapters — giving you a wired backbone to hardwire access points without opening up walls.",
   },
+  { question: trust.faqQuestion, answer: trust.faqAnswer },
 ];
 ---
 

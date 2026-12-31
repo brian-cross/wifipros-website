@@ -2,6 +2,7 @@
 import Layout from "../components/layouts/Layout.astro";
 import Hero from "../components/home/Hero.astro";
 import SocialProof from "../components/home/SocialProof.astro";
+import TrustLine from "../components/TrustLine.astro";
 import PainPoints from "../components/home/PainPoints.astro";
 import Reframe from "../components/home/Reframe.astro";
 import Reviews from "../components/Reviews.astro";
@@ -15,6 +16,11 @@ import ClosingCta from "../components/home/ClosingCTA.astro";
   description="Ubiquiti network design and installation for homes and businesses in the greater Edmonton area, including rural and acreage properties."
 >
   <Hero />
+  <div class="bg-paper">
+    <div class="mx-auto max-w-6xl px-6">
+      <TrustLine variant="strip" />
+    </div>
+  </div>
   <SocialProof />
   <PainPoints />
   <Reframe />

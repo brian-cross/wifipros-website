@@ -3,6 +3,7 @@ import Eyebrow from "../components/Eyebrow.astro";
 import FormStatusModal from "../components/FormStatusModal.astro";
 import Layout from "../components/layouts/Layout.astro";
 import Section from "../components/Section.astro";
+import TrustLine from "../components/TrustLine.astro";
 import { business } from "../data/business";
 
 const phoneDigits = business.phone.replace(/[^\d+]/g, "");
@@ -213,6 +214,7 @@ const optionCardClass =
         >
           Book Assessment
         </button>
+        <TrustLine variant="form" />
       </form>
 
       <div>

@@ -3,6 +3,7 @@ import Bullet from "../../components/Bullet.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Layout from "../../components/layouts/Layout.astro";
 import Section from "../../components/Section.astro";
+import { trust } from "../../data/trust";
 
 const smartBuildingServices = [
   {
@@ -69,6 +70,7 @@ const faqs = [
     answer:
       "It functions as a real alarm layer — motion, glass-break, and door/window contacts all feed into Protect’s alert system — without a separate alarm panel or third-party monitoring subscription layered on top.",
   },
+  { question: trust.faqQuestion, answer: trust.faqAnswer },
 ];
 ---
 
